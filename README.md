@@ -84,8 +84,10 @@ fonts and easing. Change `--grad` to re-skin every gradient at once.
 
 ## Live deployment
 
-- **Site:** https://svle7.dev/
-- **Repo:** https://github.com/salehmuamar/svle7-portfolio
+- **Live now (free, permanent):** https://salehmuamar.github.io/
+- **Custom domain (after registration + DNS):** https://svle7.dev/
+- **Repo for the custom domain:** https://github.com/salehmuamar/svle7-portfolio
+- **User-site repo:** https://github.com/salehmuamar/salehmuamar.github.io
 - **Hosting:** GitHub Pages, branch `master`, root `/` (status: built)
 - **Re-deploy:** run `powershell -ExecutionPolicy Bypass -File .\deploy.ps1` after `gh auth login -h github.com`
 
