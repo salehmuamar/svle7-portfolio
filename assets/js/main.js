@@ -300,6 +300,7 @@
         showToast(ok ? 'Email copied — talk soon.' : 'Copy failed — salehmuammr30@gmail.com');
       } },
     { label: 'Send an email',     hint: 'mailto', icon: ICONS.mail, run: () => { window.location.href = 'mailto:salehmuammr30@gmail.com?subject=Project%20enquiry'; } },
+    { label: 'Call me',           hint: '+962 78 041 6659', icon: ICONS.mail, run: () => { window.location.href = 'tel:+962780416659'; } },
     { label: 'Taskly — source code', hint: 'GitHub ↗', icon: ICONS.external, run: () => window.open('https://github.com/salehmuamar/taskly', '_blank', 'noopener') },
     { label: 'GitHub profile',    hint: 'opens ↗', icon: ICONS.external, run: () => window.open('https://github.com/salehmuamar', '_blank', 'noopener') }
   ];
@@ -427,15 +428,15 @@
   });
 
   /* ---------------------------------------------------------
-     13. Local time (UTC)
+     13. Local time (Amman)
   --------------------------------------------------------- */
   const timeEl = $('#localTime');
   const timeFmt = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'UTC', hour: '2-digit', minute: '2-digit', hour12: false
+    timeZone: 'Asia/Amman', hour: '2-digit', minute: '2-digit', hour12: false
   });
   function tickClock() {
     if (!timeEl) return;
-    timeEl.textContent = `${timeFmt.format(new Date())} UTC`;
+    timeEl.textContent = `${timeFmt.format(new Date())} Amman`;
   }
   tickClock();
   setInterval(tickClock, 30000);
