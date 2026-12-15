@@ -301,6 +301,9 @@
       } },
     { label: 'Send an email',     hint: 'mailto', icon: ICONS.mail, run: () => { window.location.href = 'mailto:salehmuammr30@gmail.com?subject=Project%20enquiry'; } },
     { label: 'Call me',           hint: '+962 78 041 6659', icon: ICONS.mail, run: () => { window.location.href = 'tel:+962780416659'; } },
+    { label: 'WhatsApp me',       hint: 'wa.me', icon: ICONS.mail, run: () => window.open('https://wa.me/+962780416659', '_blank', 'noopener') },
+    { label: 'LinkedIn profile',  hint: 'opens ↗', icon: ICONS.external, run: () => window.open('https://www.linkedin.com/in/saleh-muamar', '_blank', 'noopener') },
+    { label: 'Taskly — demo video', hint: 'YouTube ↗', icon: ICONS.external, run: () => window.open('https://www.youtube.com/watch?v=WTpwOrH1K-0', '_blank', 'noopener') },
     { label: 'Taskly — source code', hint: 'GitHub ↗', icon: ICONS.external, run: () => window.open('https://github.com/salehmuamar/taskly', '_blank', 'noopener') },
     { label: 'GitHub profile',    hint: 'opens ↗', icon: ICONS.external, run: () => window.open('https://github.com/salehmuamar', '_blank', 'noopener') }
   ];

@@ -27,16 +27,16 @@ Portfolio/
 └─ README.md
 ```
 
-### Sections & real content
+### Sections & real content (from CV)
 
 | Section | Content |
 |---|---|
-| Hero | name, animated role, "Open to work · Remote", authentic `server.ts` Socket.io snippet, stats (1 product, 4 views, 2 languages) |
-| Work | **Taskly** flagship case study with three real screenshots, plus four "inside the build" cards |
-| Stack | Backend & data (Next.js, Prisma, Postgres), Frontend (React 19, Tailwind 4), Real-time (Socket.io), Delivery & quality (Vitest, Playwright) |
+| Hero | Saleh Hisham Khalil Muamar, "Open to junior roles · Amman, Jordan", `server.ts` Socket.io snippet, stats (GPA 80%, 1 flagship app, 3 certifications) |
+| Work | **Taskly** case study with real screenshots (dashboard / Kanban / calendar) + source link |
+| Stack | Next.js, React, TypeScript, Prisma/PostgreSQL, Socket.io, REST APIs, Docker/Vercel, C++/C# |
 | Process | Schema first → typed contracts → live, then tested |
-| About | bio, schema-first / validate-at-the-boundary principles, live UTC clock |
-| Contact | email (`salehmuammr30@gmail.com`), GitHub profile, Taskly source |
+| About | CS student @ Jerash Private University (GPA 80%, Very Good, 2023–present), certs (TCM Help Desk, Cisco Networking Basics, NCSC Cyber Warriors) |
+| Contact | `salehmuammr30@gmail.com`, `+962 78 041 6659`, GitHub (`salehmuamar`) |
 
 ### Features
 
@@ -47,7 +47,7 @@ Portfolio/
 | Command palette | `Ctrl/⌘ + K` or `/` — filter, arrow-key navigation, focus trap, `Esc` to close |
 | Work | full-width case study with a screenshot switcher and CSS capability cards |
 | Stack | mixed-width bento grid with CSS-only graphics |
-| Extras | pointer spotlight, magnetic buttons, scroll reveals, counters, live UTC clock, copy-email toast |
+| Extras | pointer spotlight, magnetic buttons, scroll reveals, counters, live Amman clock, copy-email toast |
 | A11y | skip link, real focus rings, `aria-pressed`/`aria-expanded`/`aria-activedescendant`, inert background for modals, `prefers-reduced-motion`, AA contrast |
 | Perf | no framework, no icon font, three optimized JPEGs, `font-display: swap` |
 
@@ -61,6 +61,10 @@ Everything is plain HTML — search for the text and replace it.
 |---|---|
 | Name / title / meta | `<title>`, `<meta name="description">`, `<h1 class="hero-title">`, JSON-LD block |
 | Email | `salehmuammr30@gmail.com` (hero CTA, contact panel, footer, mobile menu, `main.js` palette) |
+| Phone | `+962 78 041 6659` (`tel:+962780416659`) |
+| WhatsApp | `https://wa.me/+962780416659` |
+| LinkedIn | `https://www.linkedin.com/in/saleh-muamar` |
+| Taskly demo | `https://www.youtube.com/watch?v=WTpwOrH1K-0` |
 | GitHub | `https://github.com/salehmuamar` |
 | Project | `<article class="proj proj-featured">` — screenshots live in `.shot-frame`, switcher buttons carry `data-shot="0|1|2"` |
 | Screenshots | `assets/img/taskly-dashboard.jpg` (1200×586), `taskly-board.jpg`, `taskly-calendar.jpg` |
