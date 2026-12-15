@@ -82,20 +82,25 @@ fonts and easing. Change `--grad` to re-skin every gradient at once.
 
 ---
 
-## Before you publish
+## Live deployment
 
-- [ ] Add `og.png` (1200×630) and restore the `og:image` / `twitter:image` tags
-- [ ] Add `canonical`, `og:url` and the JSON-LD `url` once the domain is known
-- [ ] Optional: add `app.taskly` demo link when the app is deployed publicly
-- [ ] Bump the `?v=` query on the CSS/JS links when you deploy changes
+- **Site:** https://svle7.dev/
+- **Repo:** https://github.com/salehmuamar/svle7-portfolio
+- **Hosting:** GitHub Pages, branch `master`, root `/` (status: built)
+- **Re-deploy:** run `powershell -ExecutionPolicy Bypass -File .\deploy.ps1` after `gh auth login -h github.com`
 
-## Deploy
+DNS at the domain registrar (apex + www):
 
-Static hosting only — no build step:
+| Type | Name | Value |
+|---|---|---|
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `salehmuamar.github.io` |
 
-- **Netlify / Vercel:** drag the folder, or connect the repo (publish dir = `/`)
-- **GitHub Pages:** push, then *Settings → Pages → Deploy from branch*
-- **Cloudflare Pages:** direct upload
+Then in GitHub: Settings → Pages → Custom domain = `svle7.dev` → tick **Enforce HTTPS**
+(the certificate is issued automatically once DNS resolves).
 
 ## Notes
 
