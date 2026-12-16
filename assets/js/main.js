@@ -195,6 +195,44 @@
   });
 
   /* ---------------------------------------------------------
+      8b. Screenshot lightbox
+  --------------------------------------------------------- */
+  const lightbox = $('#lightbox');
+  const lightboxImg = $('#lightboxImg');
+  const lightboxClose = $('#lightboxClose');
+  let lightboxLast = null;
+
+  function openLightbox(img) {
+    if (!lightbox || !img) return;
+    lightboxLast = document.activeElement;
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt || 'Taskly screenshot';
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    lightboxClose?.focus({ preventScroll: true });
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    lightboxImg.removeAttribute('src');
+    document.body.style.overflow = '';
+    if (lightboxLast && typeof lightboxLast.focus === 'function') {
+      lightboxLast.focus({ preventScroll: true });
+    }
+  }
+
+  $('.shot-frame')?.addEventListener('click', (e) => {
+    const img = e.target.closest('img');
+    if (img) openLightbox(img);
+  });
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox || e.target === lightboxImg || e.target === lightboxClose) {
+      closeLightbox();
+    }
+  });
+
+  /* ---------------------------------------------------------
      9. Mobile menu
   --------------------------------------------------------- */
   const menuBtn = $('#menuBtn');
@@ -301,10 +339,16 @@
       } },
     { label: 'Send an email',     hint: 'mailto', icon: ICONS.mail, run: () => { window.location.href = 'mailto:salehmuammr30@gmail.com?subject=Project%20enquiry'; } },
     { label: 'Call me',           hint: '+962 78 041 6659', icon: ICONS.mail, run: () => { window.location.href = 'tel:+962780416659'; } },
-    { label: 'WhatsApp me',       hint: 'wa.me', icon: ICONS.mail, run: () => window.open('https://wa.me/+962780416659', '_blank', 'noopener') },
+    { label: 'WhatsApp me',       hint: 'wa.me', icon: ICONS.mail, run: () => window.open('https://wa.me/962780416659', '_blank', 'noopener') },
     { label: 'LinkedIn profile',  hint: 'opens ↗', icon: ICONS.external, run: () => window.open('https://www.linkedin.com/in/saleh-muamar', '_blank', 'noopener') },
     { label: 'Taskly — demo video', hint: 'YouTube ↗', icon: ICONS.external, run: () => window.open('https://www.youtube.com/watch?v=WTpwOrH1K-0', '_blank', 'noopener') },
     { label: 'Taskly — source code', hint: 'GitHub ↗', icon: ICONS.external, run: () => window.open('https://github.com/salehmuamar/taskly', '_blank', 'noopener') },
+    { label: 'Download CV',       hint: 'DOCX ↓', icon: ICONS.copy, run: () => {
+        const a = document.createElement('a');
+        a.href = 'assets/cv/Saleh_Muamar_Developer.docx';
+        a.download = 'Saleh_Muamar_Developer.docx';
+        a.click();
+      } },
     { label: 'GitHub profile',    hint: 'opens ↗', icon: ICONS.external, run: () => window.open('https://github.com/salehmuamar', '_blank', 'noopener') }
   ];
 
@@ -417,6 +461,7 @@
     if (e.key === 'Escape') {
       closePalette();
       closeMenu();
+      closeLightbox();
     }
     // keep focus inside the palette
     if (e.key === 'Tab' && paletteOpen()) {
