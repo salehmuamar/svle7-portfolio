@@ -417,30 +417,36 @@ p { text-wrap: pretty; }
 }
 
 .hero-role {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem;
+  display: block;
+  white-space: nowrap;
   font-family: var(--font-display);
   font-size: clamp(1rem, 2.4vw, 1.3rem);
   font-weight: 500;
+  line-height: 1.5;
   color: var(--text-2);
   margin-bottom: 1.35rem;
 }
 .role-static { color: var(--text); }
-.role-slash { color: var(--dim); }
+.role-slash { color: var(--dim); margin: 0 .45rem; }
 .role-rotate {
-  display: inline-grid; overflow: hidden; height: 1.5em; vertical-align: bottom;
+  display: inline-block; overflow: hidden; height: 1.5em; vertical-align: bottom;
 }
-.role-words { display: grid; animation: rotate-words 12s var(--ease) infinite; }
+.role-words {
+  display: flex; flex-direction: column;
+  animation: rotate-words 12s var(--ease) infinite;
+}
 .role-words span {
+  flex: 0 0 1.5em;
   height: 1.5em; line-height: 1.5em;
   color: var(--cyan);
   white-space: nowrap;
 }
 @keyframes rotate-words {
   0%, 20%   { transform: translateY(0); }
-  25%, 45%  { transform: translateY(-25%); }
-  50%, 70%  { transform: translateY(-50%); }
-  75%, 95%  { transform: translateY(-75%); }
-  100%      { transform: translateY(-100%); }
+  25%, 45%  { transform: translateY(-1.5em); }
+  50%, 70%  { transform: translateY(-3em); }
+  75%, 95%  { transform: translateY(-4.5em); }
+  100%      { transform: translateY(-6em); }
 }
 
 .hero-lead {
@@ -1148,6 +1154,7 @@ p { text-wrap: pretty; }
   .hero-stats dd { font-size: 1.28rem; }
   .hero-stats .plus, .hero-stats .unit { font-size: .82rem; }
   .status-pill { font-size: .62rem; }
+  .hero-role { white-space: normal; }
 }
 
 @media (max-width: 560px) {
